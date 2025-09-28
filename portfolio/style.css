@@ -224,6 +224,7 @@ html {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 40px;
 }
 
 .about-container-2, 
@@ -248,6 +249,7 @@ html {
     line-height: 40px;
     color: #222222;
     text-transform: uppercase;
+    padding-bottom: 12px;
 }
 
 .about-text {
@@ -264,12 +266,142 @@ html {
     width: 100%;
     min-height: 914px;
     background-color: #222222;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.portfolio-container {
+    margin: 0 auto;
+}
+
+.portfolio-text-container {
+    width: 360px;
+    padding-bottom: 40px;
+}
+
+.portfolio-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 40px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+}
+
+.portfolio-text {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+}
+
+.slider-container {
+    height: 654px;
+    position: relative;
+}
+
+.slider {
+  width: 281%;
+  height: 100%;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+.slide-2,
+.slide-6,
+.slide-9 {
+    width: 220px;
+    height: 100%;
+}
+
+.slide-3,
+.slide-5,
+.slide-7,
+.slide-10,
+.slide-11 {
+    width: 280px;
+    height: 100%;
+}
+
+.slide-1,
+.slide-4,
+.slide-8,
+.slide-12 {
+    width: 400px;
+    height: 100%;
+}
+
+.slide-4 {
+    display: flex;
+    align-items: flex-start;
+}
+
+.slide-5 {
+    display: flex;
+    align-items: center;
+    padding-bottom: 40px;
+}
+
+.slide-6 {
+    display: flex;
+    align-items: center;
+}
+
+.slide-8 {
+    display: flex;
+    align-items: flex-end;
+}
+
+.slide-9 {
+    display: flex;
+    align-items: center;
+}
+
+.slider-img{
+    width: 100%;
+    height: auto;
+    object-fit: cover;
 }
 
 .price {
     width: 100%;
     min-height: 736px;
     background-color: #FFFFFF;
+}
+
+.price-text-container {
+    padding-top: 60px;
+    padding-left: 20px;
+}
+
+.price-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 40px;
+    color: #222222;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+}
+
+.price-text {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222222;
 }
 
 .faq {
