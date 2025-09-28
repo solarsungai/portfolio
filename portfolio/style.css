@@ -383,6 +383,17 @@ html {
     padding-left: 20px;
 }
 
+.price-packages-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: center;
+    justify-items: center;
+    gap: clamp(10px, calc(20px + (20 * (100vw - 768px) / 672)), 40px);
+    padding-top: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
 .price-title {
     font-family: "Oswald", sans-serif;
     font-optical-sizing: auto;
@@ -402,6 +413,87 @@ html {
     font-size: 16px;
     line-height: 24px;
     color: #222222;
+}
+
+.price-card {
+    width: 320px;
+    height: 500px;
+    border: 1px solid #222222;
+    box-sizing: border-box;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.price-card-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 28px;
+    color: #222222;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+}
+
+.price-card-list {
+    list-style-type: disc;
+    padding-left: 15px;
+}
+
+.price-card-list-item {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222222;
+}
+
+.price-card-text {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222222;
+    text-transform: uppercase;
+    padding-top: 12px;
+}
+
+.price-card-button-text {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 20px;
+    color: #222222;
+    padding-bottom: 12px;
+}
+
+.price-card-button {
+    width: 272px;
+    height: 60px;
+    background-color: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-text {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-transform: uppercase;
 }
 
 .faq {
