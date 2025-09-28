@@ -1,21 +1,5 @@
-body {
-    width: 100vw;
-    box-sizing: border-box;
-    margin: 0;
-}
-
-ol, ul {
-	list-style: none;
-    list-style-type: none;
-}
-
-p {
-    margin: 0;
-	padding: 0;
-	border: 0;
-	font-size: 100%;
-	font: inherit;
-	vertical-align: baseline;
+html {
+    overflow: auto;
 }
 
 .header {
@@ -42,6 +26,7 @@ p {
 
 .navigation {
     display: flex;
+    align-items: center;
 }
 
 .menu-element {
@@ -57,7 +42,7 @@ p {
 }
 
 .hero {
-    width: 100vw;
+    width: 100%;
     height: calc(100vw * (862 / 1440));
     background-color: #222222;
     display: flex;
@@ -224,33 +209,77 @@ p {
 }
 
 .about {
-    width: 100vw;
+    width: 100%;
+    box-sizing: border-box;
     min-height: 748px;
     background-color: #FFFFFF;
-    padding-left: 20px;
-    padding-right: 20px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+}
+
+.about-container-1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.about-container-2, 
+.about-container-3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 40px;
+}
+
+.about-photo {
+    height: 440px;
+    width: 440px;
+    object-fit: cover;
+}
+
+.about-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 40px;
+    color: #222222;
+    text-transform: uppercase;
+}
+
+.about-text {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222222;
 }
 
 .portfolio {
-    width: 100vw;
+    width: 100%;
     min-height: 914px;
     background-color: #222222;
 }
 
 .price {
-    width: 100vw;
+    width: 100%;
     min-height: 736px;
     background-color: #FFFFFF;
 }
 
 .faq {
-    width: 100vw;
+    width: 100%;
     min-height: 724px;
     background-color: #222222;
 }
 
 .footer {
-    width: 100vw;
+    width: 100%;
     min-height: 268px;
     background-color: #FFFFFF;
 }
