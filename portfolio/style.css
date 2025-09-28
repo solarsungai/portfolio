@@ -500,6 +500,117 @@ html {
     width: 100%;
     min-height: 724px;
     background-color: #222222;
+    display: flex;
+    justify-content: center;
+    gap: 40px
+}
+
+.faq-container-1,
+.faq-container-2 {
+    padding: 60px 20px;
+    flex: 1 1 0;
+}
+
+.faq-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 32px;
+    line-height: 40px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+}
+
+.faq-text {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+}
+
+.accordeon-open {
+    border-bottom: 1px solid #FFFFFF;
+}
+
+.accordeon {
+    border-bottom: 1px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.accordeon-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.accordeon-minus {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.accordeon-icon-minus {
+  width: 15.5px;
+  height: 1.5px;
+  background: #FFFFFF;
+}
+
+.accordeon-icon {
+    width: 24px;
+    height: 24px;
+    position: relative;
+}
+
+.accordeon-icon-line-1 {
+    position: absolute;
+    width: 15.5px;
+    height: 1.5px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #FFFFFF;
+}
+
+.accordeon-icon-line-2 {
+    position: absolute;
+    width: 1.5px;
+    height: 15.5px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #FFFFFF;
+}
+
+.accordeon-title-text {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 28px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    padding: 18px 0px;
+}
+
+.accordeon-text {
+    font-family: "Mulish", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    padding-bottom: 20px;
 }
 
 .footer {
