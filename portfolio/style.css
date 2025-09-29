@@ -33,6 +33,10 @@ a {
     background-image: url("assets/icon.png");
 }
 
+.burger-icon {
+    display: none;
+}
+
 .navigation {
     display: flex;
     align-items: center;
@@ -819,4 +823,88 @@ a {
 
 .contacts-item:hover {
     cursor: pointer;
+}
+
+/* ______________ 768px STYLES ______________ */
+
+@media (max-width: 768px) {
+
+    .navigation {
+        display: none;
+    }
+
+    .burger-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 6px;
+    }
+
+    .burger-icon-line-1 {
+        width: 12px; 
+        height: 2px;
+        background-color: #FFFFFF;
+        margin-right: 20px;
+    }
+
+    .burger-icon-line-2 {
+        width: 20px; 
+        height: 2px;
+        background-color: #FFFFFF;
+        margin-right: 20px;
+    }
+
+    .hero {
+        min-height: 758px;
+    }
+
+    .line {
+        height: 57%;
+    }
+
+    .hero-main-text {
+        font-size: 8.85vw;
+        line-height: 10.42vw;
+        letter-spacing: 0;
+    }
+
+    .hero-text-container {
+        padding-right: 18px;
+    }
+
+    
+    .hero-photo1-container {
+        display: none;
+    }
+
+    .hero-photo2-container {
+        width: 220px;
+    }
+
+    .hero-photo2-text {
+        padding-left: 0;
+    }
+
+    .about {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .about-photo {
+        width: 728px;
+        height: 728px;
+    }
+
+    .about-container-3 {
+        align-self: flex-start;
+    }
+
+    .about-container-3 .about-photo {
+        display: none;
+    }
+
 }
