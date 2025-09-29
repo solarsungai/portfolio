@@ -1,5 +1,6 @@
 html {
     overflow: auto;
+    box-sizing: border-box;
 }
 
 .header {
@@ -435,11 +436,11 @@ html {
     line-height: 28px;
     color: #222222;
     text-transform: uppercase;
-    padding-bottom: 12px;
+    padding-bottom: 8px;
 }
 
 .price-card-list {
-    list-style-type: disc;
+    list-style-type: square;
     padding-left: 15px;
 }
 
@@ -451,6 +452,7 @@ html {
     font-size: 16px;
     line-height: 24px;
     color: #222222;
+    padding-top: 4px;
 }
 
 .price-card-text {
@@ -502,7 +504,6 @@ html {
     background-color: #222222;
     display: flex;
     justify-content: center;
-    gap: 40px
 }
 
 .faq-container-1,
@@ -617,4 +618,87 @@ html {
     width: 100%;
     min-height: 268px;
     background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 28px;
+    color: #222222;
+    text-transform: uppercase;
+    padding-top: 40px;
+}
+
+.booking-form {
+    width: 67.78%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.footer-name-input,
+.footer-phone-input {
+    width: 380px;
+    box-sizing: border-box;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    border: 1px solid #222222;
+    padding: 0 12px;
+}
+
+.footer-name-input::placeholder {
+    color: #989898;
+}
+
+.footer-phone-input::placeholder {
+    color: #222222;
+}
+
+.footer-button {
+    width: 200px;
+    height: 60px;
+    background-color: #222222;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.contacts {
+    width: 100%;
+    height: 100px;
+    background-color: #222222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contacts-item {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    padding: 18px 20px;
 }
