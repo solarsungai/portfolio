@@ -10,18 +10,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-</head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 <body>
     <header class = "header">
             <div class="logo">
                 <div class="logo-ico"></div>
             </div>
             <ul class="navigation">
-                <li class="menu-element">ABOUT ME</li>
-                <li class="menu-element">PORTFOLIO</li>
-                <li class="menu-element">PRICE</li>
-                <li class="menu-element">FAQ</li>
-                <li class="menu-element">CONTACTS</li>
+                <li class="menu-element"><a href="#about">ABOUT ME</a></li>
+                <li class="menu-element"><a href="#portfolio">PORTFOLIO</a></li>
+                <li class="menu-element"><a href="#price">PRICE</a></li>
+                <li class="menu-element"><a href="#faq">FAQ</a></li>
+                <li class="menu-element"><a href="#contacts">CONTACTS</a></li>
             </ul>
     </header>
     <section class = "hero">
@@ -52,10 +52,12 @@
                         <h1 class = "hero-main-text">PROFESSIONAL PHOTOGRAPHER</h1>
                         <p class = "hero-main-text-capture">Capture the Moment. Tell Your Story.</p>
                 </div>
-                <div class = "scroll-down">
-                    <p class = "scroll-down-text">Scroll down</p>
-                    <div class = "scroll-down-arrow"></div>
-                </div>
+                <a href="#price">
+                    <div class = "scroll-down">
+                        <p class = "scroll-down-text">Scroll down</p>
+                        <span class="material-symbols-outlined">arrow_downward</span>
+                    </div>
+                </a>
             </div>
             <div class = "hero-photo1-container">
                 <img class = "hero-photo1" src="img/picture.png" alt="portfolio-photo">
@@ -66,7 +68,7 @@
             </div>
         </div>
     </section>
-    <section class="about">
+    <section class="about" id="about">
         <div class="about-container-1">
             <img class = "about-photo" src="img/img-about-1.png" alt="portfolio-photo">
             <div class="about-text-container">
@@ -83,7 +85,7 @@
             <p class="about-text">Seeing with heart. Shooting with soul.</p>
         </div>
     </section>
-    <section class="portfolio">
+    <section class="portfolio" id="portfolio">
         <div class="portfolio-container">
             <div class="portfolio-text-container">
                 <h2 class="portfolio-title">my portfolio</h2>
@@ -133,7 +135,7 @@
             </div>
         </div>
     </section>
-     <section class="price">
+     <section class="price" id="price">
         <div class="price-text-container">
             <h2 class="price-title">Packages & Pricing</h2>
             <p class="price-text">Choose the package that suits your story. All options are customizable to your needs.</p>
@@ -225,7 +227,7 @@
             </div>
         </div>
     </section>
-    <section class="faq">
+    <section class="faq" id="faq">
         <div class="faq-container-1">
             <h2 class="faq-title">Frequently Asked Questions</h2>
             <p class="faq-text">Everything You Wanted to Ask (and a Bit More)</p>
@@ -241,57 +243,50 @@
                 <p class="accordeon-text">Super simple – just message me through any convenient platform (Instagram, Telegram, WhatsApp, or the contact form on this site). We’ll discuss your preferred date, city, and session type. Once confirmed, I’ll reserve the date for you and send over preparation tips.</p>
             </div>
             <div class="accordeon">
-                <p class="accordeon-title-text">Can I choose the location myself?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
+                 <div class="inner-accordeon">
+                    <p class="accordeon-title-text">Can I choose the location myself?</p>
+                    <span class="material-symbols-outlined">add</span>
                 </div>
             </div>
             <div class="accordeon">
-                <p class="accordeon-title-text">How long does the shoot take?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
+                 <div class="inner-accordeon">
+                     <p class="accordeon-title-text">How long does the shoot take?</p>
+                     <span class="material-symbols-outlined">add</span>
+                 </div>
+            </div>
+            <div class="accordeon">
+                 <div class="inner-accordeon">
+                    <p class="accordeon-title-text">When will I receive the photos?</p>
+                    <span class="material-symbols-outlined">add</span>
                 </div>
             </div>
             <div class="accordeon">
-                <p class="accordeon-title-text">When will I receive the photos?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
+                 <div class="inner-accordeon">
+                    <p class="accordeon-title-text">Will you help me pose?</p>
+                    <span class="material-symbols-outlined">add</span>
                 </div>
             </div>
             <div class="accordeon">
-                <p class="accordeon-title-text">Will you help me pose?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
+                 <div class="inner-accordeon">
+                    <p class="accordeon-title-text">What should I wear?</p>
+                    <span class="material-symbols-outlined">add</span>
                 </div>
             </div>
             <div class="accordeon">
-                <p class="accordeon-title-text">What should I wear?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
+                <div class="inner-accordeon">
+                    <p class="accordeon-title-text">Do you retouch the photos?</p>
+                    <span class="material-symbols-outlined">add</span>
                 </div>
             </div>
             <div class="accordeon">
-                <p class="accordeon-title-text">Do you retouch the photos?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
-                </div>
-            </div>
-            <div class="accordeon">
-                <p class="accordeon-title-text">Can I get the raw files?</p>
-                <div class="accordeon-icon">
-                    <div class="accordeon-icon-line-1"></div>
-                    <div class="accordeon-icon-line-2"></div>
+                <div class="inner-accordeon">
+                    <p class="accordeon-title-text">Can I get the raw files?</p>
+                    <span class="material-symbols-outlined">add</span>
                 </div>
             </div>
         </div>
     </section>
-    <footer class="footer">
+    <footer class="footer" id="contacts">
         <h2 class="footer-title">Like my portfolio? Sign up for a shoot!</h2>
         <form class="booking-form">
             <input type="text" class="footer-name-input" id="name" name="name" placeholder="Your Name" required>

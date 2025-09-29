@@ -1,6 +1,12 @@
 html {
     overflow: auto;
     box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 /* ______________ HEADER SECTION STYLES ______________ */
@@ -42,6 +48,12 @@ html {
     color: #FFFFFF;
     padding-left: 20px;
     padding-right: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu-element:hover {
+    color: #FF3C3C;
+    cursor: pointer;
 }
 
 /* ______________ HERO SECTION STYLES ______________ */
@@ -186,9 +198,10 @@ html {
 }
 
 .scroll-down {
+    width: 120px;
     display: flex;
     gap: 8px;
-    margin-bottom: 60px; 
+    margin-bottom: 60px;
 }
 
 .scroll-down-text {
@@ -199,15 +212,18 @@ html {
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.scroll-down-arrow {
-    width: 24px;
-    height: 24px;
-    background-image: url('assets/arrow-down.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+.material-symbols-outlined {
+    color: #FFFFFF;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.scroll-down:hover .scroll-down-text,
+.scroll-down:hover .material-symbols-outlined {
+    color: #FF3C3C;
+    cursor: pointer;
 }
 
 .hero-photo1-container {
@@ -495,6 +511,7 @@ html {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: all 0.3s ease;
 }
 
 .price-card-title {
@@ -555,6 +572,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .button-text {
@@ -566,6 +584,19 @@ html {
     line-height: 24px;
     color: #FFFFFF;
     text-transform: uppercase;
+}
+
+.price-card:hover {
+    border: 1px solid #FF3C3C;
+    cursor: pointer;
+}
+
+.price-card:hover .price-card-button {
+    background-color: #FF3C3C;
+}
+
+.price-card:hover .button-text {
+    color: #222222;
 }
 
 /* ______________ FAQ SECTION STYLES ______________ */
@@ -612,6 +643,9 @@ html {
 
 .accordeon {
     border-bottom: 1px solid #FFFFFF;
+}
+
+.inner-accordeon {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -621,6 +655,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: color 0.3s ease;
 }
 
 .accordeon-minus {
@@ -635,32 +670,7 @@ html {
   width: 15.5px;
   height: 1.5px;
   background: #FFFFFF;
-}
-
-.accordeon-icon {
-    width: 24px;
-    height: 24px;
-    position: relative;
-}
-
-.accordeon-icon-line-1 {
-    position: absolute;
-    width: 15.5px;
-    height: 1.5px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #FFFFFF;
-}
-
-.accordeon-icon-line-2 {
-    position: absolute;
-    width: 1.5px;
-    height: 15.5px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #FFFFFF;
+  transition: color 0.3s ease;
 }
 
 .accordeon-title-text {
@@ -674,6 +684,22 @@ html {
     text-transform: uppercase;
     padding-top: 18px;
     padding-bottom: 17px;
+    transition: all 0.3s ease;
+}
+
+.accordeon-title:hover,
+.accordeon-title-text:hover {
+    color: #FF3C3C;
+    cursor: pointer;
+}
+
+.accordeon-title:hover .accordeon-icon-minus {
+    background: #FF3C3C;
+}
+
+.inner-accordeon:hover .accordeon-title-text,
+.inner-accordeon:hover .material-symbols-outlined {
+    color: #FF3C3C;
 }
 
 .accordeon-text {
@@ -732,6 +758,7 @@ html {
     text-transform: uppercase;
     border: 1px solid #222222;
     padding: 0 12px;
+    transition: all 0.3s ease;
 }
 
 .footer-name-input::placeholder {
@@ -740,6 +767,11 @@ html {
 
 .footer-phone-input::placeholder {
     color: #222222;
+}
+
+.footer-name-input:hover,
+.footer-phone-input:hover {
+    border: 1px solid #FF3C3C;
 }
 
 .footer-button {
@@ -755,6 +787,13 @@ html {
     color: #FFFFFF;
     text-transform: uppercase;
     text-align: center;
+    transition: all 0.3s ease;
+}
+
+.footer-button:hover {
+    background-color: #FF3C3C;
+    color: #222222;
+    cursor: pointer;
 }
 
 .contacts {
@@ -776,4 +815,8 @@ html {
     color: #FFFFFF;
     text-transform: uppercase;
     padding: 18px 20px;
+}
+
+.contacts-item:hover {
+    cursor: pointer;
 }
