@@ -938,6 +938,9 @@ a {
         width: 440px;
     }
 
+    .about-container-3 {
+        display: none;
+    }
 }
 
 @media (max-width: 1315px) {
