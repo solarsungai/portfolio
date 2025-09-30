@@ -15,6 +15,11 @@ a {
     width: 100%;
     height: 60px;
     background-color: #222222;
+}
+
+.header-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
 }
@@ -66,6 +71,12 @@ a {
     width: 100%;
     height: calc(100vw * (862 / 1440));
     background-color: #222222;
+}
+
+.hero-wrapper {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     gap: 20px;
@@ -269,9 +280,14 @@ a {
 
 .about {
     width: 100%;
-    box-sizing: border-box;
     min-height: 748px;
     background-color: #FFFFFF;
+}
+
+.about-wrapper {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
     display: flex;
     gap: 40px;
     justify-content: center;
@@ -327,9 +343,13 @@ a {
     width: 100%;
     min-height: 914px;
     background-color: #222222;
-    padding: 60px 20px;
-    box-sizing: border-box;
+}
+
+.portfolio-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
     overflow: hidden;
+    padding: 60px 20px;
 }
 
 .portfolio-container {
@@ -467,6 +487,12 @@ a {
     width: 100%;
     min-height: 736px;
     background-color: #FFFFFF;
+}
+
+.price-wrapper {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
 }
 
 .price-text-container {
@@ -609,6 +635,12 @@ a {
     width: 100%;
     min-height: 724px;
     background-color: #222222;
+}
+
+.faq-wrapper {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
     display: flex;
     justify-content: center;
 }
@@ -825,6 +857,15 @@ a {
     cursor: pointer;
 }
 
+/* ______________ MORE WHEN 1440px STYLES ______________ */
+
+@media (min-width: 1441px) {
+    .hero-main-text {
+        font-size: 116px;
+        line-height: 132px;
+    }
+}
+
 /* ______________ 768px STYLES ______________ */
 
 @media (max-width: 768px) {
@@ -888,7 +929,7 @@ a {
         padding-left: 0;
     }
 
-    .about {
+    .about-wrapper {
         flex-direction: column;
         align-items: center;
         gap: 40px;
@@ -925,7 +966,7 @@ a {
         justify-self: start;
     }
 
-    .faq {
+    .faq-wrapper {
         flex-direction: column;
     }
 
