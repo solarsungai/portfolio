@@ -1,5 +1,6 @@
 html {
     overflow: auto;
+    overflow-x: hidden;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
@@ -58,11 +59,6 @@ a {
     padding-left: 20px;
     padding-right: 20px;
     transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.menu-element:hover {
-    color: #FF3C3C;
-    cursor: pointer;
 }
 
 /* ______________ HERO SECTION STYLES ______________ */
@@ -233,12 +229,6 @@ a {
 .material-symbols-outlined {
     color: #FFFFFF;
     transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.scroll-down:hover .scroll-down-text,
-.scroll-down:hover .material-symbols-outlined {
-    color: #FF3C3C;
-    cursor: pointer;
 }
 
 .hero-photo1-container {
@@ -616,19 +606,6 @@ a {
     text-transform: uppercase;
 }
 
-.price-card:hover {
-    border: 1px solid #FF3C3C;
-    cursor: pointer;
-}
-
-.price-card:hover .price-card-button {
-    background-color: #FF3C3C;
-}
-
-.price-card:hover .button-text {
-    color: #222222;
-}
-
 /* ______________ FAQ SECTION STYLES ______________ */
 
 .faq {
@@ -723,21 +700,6 @@ a {
     transition: all 0.3s ease;
 }
 
-.accordeon-title:hover,
-.accordeon-title-text:hover {
-    color: #FF3C3C;
-    cursor: pointer;
-}
-
-.accordeon-title:hover .accordeon-icon-minus {
-    background: #FF3C3C;
-}
-
-.inner-accordeon:hover .accordeon-title-text,
-.inner-accordeon:hover .material-symbols-outlined {
-    color: #FF3C3C;
-}
-
 .accordeon-text {
     font-family: "Mulish", sans-serif;
     font-optical-sizing: auto;
@@ -805,11 +767,6 @@ a {
     color: #222222;
 }
 
-.footer-name-input:hover,
-.footer-phone-input:hover {
-    border: 1px solid #FF3C3C;
-}
-
 .footer-button {
     width: 200px;
     height: 60px;
@@ -824,12 +781,6 @@ a {
     text-transform: uppercase;
     text-align: center;
     transition: all 0.3s ease;
-}
-
-.footer-button:hover {
-    background-color: #FF3C3C;
-    color: #222222;
-    cursor: pointer;
 }
 
 .contacts {
@@ -853,8 +804,117 @@ a {
     padding: 18px 20px;
 }
 
-.contacts-item:hover {
+/* ______________ HOVER STYLES ______________ */
+
+@media (hover: hover) {
+
+    .menu-element:hover {
+    color: #FF3C3C;
     cursor: pointer;
+    }
+
+    .scroll-down:hover .scroll-down-text,
+    .scroll-down:hover .material-symbols-outlined {
+        color: #FF3C3C;
+        cursor: pointer;
+    }
+
+    .price-card:hover {
+        border: 1px solid #FF3C3C;
+        cursor: pointer;
+    }
+
+    .price-card:hover .price-card-button {
+        background-color: #FF3C3C;
+    }
+
+    .price-card:hover .button-text {
+        color: #222222;
+    }
+
+    .accordeon-title:hover,
+    .accordeon-title-text:hover {
+        color: #FF3C3C;
+        cursor: pointer;
+    }
+
+    .accordeon-title:hover .accordeon-icon-minus {
+        background: #FF3C3C;
+    }
+
+    .inner-accordeon:hover .accordeon-title-text,
+    .inner-accordeon:hover .material-symbols-outlined {
+        color: #FF3C3C;
+    }
+
+    .footer-name-input:hover,
+    .footer-phone-input:hover {
+        border: 1px solid #FF3C3C;
+    }
+
+    .footer-button:hover {
+        background-color: #FF3C3C;
+        color: #222222;
+        cursor: pointer;
+    }
+
+    .contacts-item:hover {
+        color: #FF3C3C;
+        cursor: pointer;
+    }
+
+}
+
+@media (hover: none) {
+
+    .menu-element:active {
+        color: #FF3C3C;
+    }
+
+    .scroll-down:active .scroll-down-text,
+    .scroll-down:active .material-symbols-outlined {
+        color: #FF3C3C;
+        cursor: pointer;
+    }
+
+    .price-card:active {
+        border: 1px solid #FF3C3C;
+        cursor: pointer;
+    }
+
+    .price-card:active .price-card-button {
+        background-color: #FF3C3C;
+    }
+
+    .price-card:active .button-text {
+        color: #222222;
+    }
+
+    .accordeon-title:active,
+    .accordeon-title-text:active {
+        color: #FF3C3C;
+        cursor: pointer;
+    }
+
+    .accordeon-title:active .accordeon-icon-minus {
+        background: #FF3C3C;
+    }
+
+    .inner-accordeon:active .accordeon-title-text,
+    .inner-accordeon:active .material-symbols-outlined {
+        color: #FF3C3C;
+    }
+
+    .footer-button:active {
+        background-color: #FF3C3C;
+        color: #222222;
+        cursor: pointer;
+    }
+
+    .contacts-item:active {
+        color: #FF3C3C;
+        cursor: pointer;
+    }
 }
 
 /* ______________ MORE WHEN 1440px STYLES ______________ */
@@ -863,6 +923,89 @@ a {
     .hero-main-text {
         font-size: 116px;
         line-height: 132px;
+    }
+}
+
+/* ______________ FROM 1440px TO 768px STYLES ______________ */
+
+@media (max-width: 1400px) {
+    .price-packages-container {
+        gap: 10px;
+    }
+
+    .about-container-1,
+    .about-container-2 {
+        width: 440px;
+    }
+
+    .about-container-3 {
+        align-self: flex-start;
+    }
+
+    .about-container-3 .about-photo {
+        display: none;
+    }
+}
+
+@media (max-width: 1315px) {
+    .price-packages-container {
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: end;
+        padding-bottom: 60px;
+    }
+
+    .price-packages-container > :nth-child(2n) {
+        justify-self: start;
+    }
+
+    .slider {
+        width: 3920px;
+    }
+}
+
+@media (max-width: 965px) {
+
+    .hero {
+        height: 758px;
+    }
+
+    .hero-main-container {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 950px) {
+
+   .about-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .about-container-1,
+    .about-container-2,
+    .about-container-3 {
+        width: 728px;
+    }
+    
+    .about-photo {
+        width: 728px;
+        height: 728px;
+    }
+}
+
+@media (max-width: 855px) {
+
+    .hero-main-container {
+        justify-content: space-between;
+    }
+
+    .hero-photo1-container {
+        display: none;
+    }
+
+    .hero-photo2-container {
+        width: 220px;
     }
 }
 
@@ -906,6 +1049,10 @@ a {
         height: 57%;
     }
 
+    .hero-main-container {
+        gap: 5px;
+    }
+
     .hero-main-text {
         font-size: 8.85vw;
         line-height: 10.42vw;
@@ -916,7 +1063,6 @@ a {
         padding-right: 18px;
     }
 
-    
     .hero-photo1-container {
         display: none;
     }
@@ -960,6 +1106,7 @@ a {
         grid-template-columns: repeat(2, 1fr);
         justify-items: end;
         padding-bottom: 60px;
+        gap: 20px;
     }
 
     .price-packages-container > :nth-child(2n) {
@@ -989,16 +1136,100 @@ a {
 
 }
 
+/* ______________ FROM 768px TO 380px STYLES ______________ */
+
+@media (max-width: 765px) {
+    .hero-label-container {
+        display: none;
+    }
+}
+
+@media (max-width: 745px) {
+    .about-photo {
+        width: 89.47vw;
+        height: 89.47vw;
+    }
+
+   .about-container-1,
+   .about-container-2,
+   .about-container-3 {
+       width: 89.47vw;
+   }
+}
+
+@media (max-width: 675px) {
+    .price-packages-container {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        justify-items: center;
+        gap: 20px;
+    }
+
+    .price-packages-container > :nth-child(2n) {
+        justify-self: center;
+    }
+}
+
+@media (max-width: 557px) {
+
+    .hero {
+        height: 888px;
+    }
+
+    .hero-main-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero-inner-text-container {
+        padding-top: 60px;
+    }
+
+      .hero-text-container a {
+        display: none;
+    }
+
+    .hero-photo2-container {
+        height: 486px;
+        align-self: flex-end;
+        gap: 62px;
+        padding-right: 10px;
+    }
+
+    .hero-photo2 {
+        padding-top: 0;
+    }
+
+    .booking-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-name-input,
+    .footer-phone-input {
+        padding: 18px 12px;
+        width: 340px;
+    }
+
+    .footer-button {
+        width: 340px;
+    }
+
+    .contacts {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 20px;
+    }
+
+}
+
+
 /* ______________ 380px STYLES ______________ */
 
 @media (max-width: 380px) {
 
     .hero {
         height: 888px;
-    }
-    
-    .hero-label-container {
-        display: none;
     }
 
     .hero-main-container {
@@ -1034,7 +1265,7 @@ a {
         padding-top: 0;
     }
 
-      .about-photo {
+    .about-photo {
         max-width: 340px;
         max-height: 340px;
     }
