@@ -988,3 +988,90 @@ a {
     }
 
 }
+
+/* ______________ 380px STYLES ______________ */
+
+@media (max-width: 380px) {
+
+    .hero {
+        height: 888px;
+    }
+    
+    .hero-label-container {
+        display: none;
+    }
+
+    .hero-main-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero-inner-text-container {
+        padding-top: 60px;
+    }
+
+    .hero-main-text {
+        font-size: 14.74vw;
+        line-height: 16.84vw;
+    }
+
+    .hero-text-container {
+       width: 100%;
+    }
+
+    .hero-text-container a {
+        display: none;
+    }
+
+    .hero-photo2-container {
+        height: 486px;
+        align-self: flex-end;
+        gap: 62px;
+        padding-right: 10px;
+    }
+
+    .hero-photo2 {
+        padding-top: 0;
+    }
+
+      .about-photo {
+        max-width: 340px;
+        max-height: 340px;
+    }
+
+    .portfolio-text-container {
+        width: 340px;
+    }
+
+    .price-packages-container {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        justify-items: center;
+        gap: 20px;
+    }
+
+    .price-packages-container > :nth-child(2n) {
+        justify-self: center;
+    }
+
+    .booking-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-name-input,
+    .footer-phone-input {
+        padding: 18px 12px;
+        width: 340px;
+    }
+
+    .footer-button {
+        width: 340px;
+    }
+
+    .contacts {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 20px;
+    }
+}
