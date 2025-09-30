@@ -907,4 +907,43 @@ a {
         display: none;
     }
 
+    .slider {
+        width: 3920px;
+    }
+
+    .slide-1 {
+        margin-left: 20px;
+    }
+
+    .price-packages-container {
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: end;
+        padding-bottom: 60px;
+    }
+
+    .price-packages-container > :nth-child(2n) {
+        justify-self: start;
+    }
+
+    .faq {
+        flex-direction: column;
+    }
+
+    .faq-container-1 {
+        padding-bottom: 40px;
+    }
+
+    .faq-container-2 {
+        padding-top: 0;
+    }
+
+    .booking-form {
+        width: 97.4%;
+    }
+
+    .footer-name-input,
+    .footer-phone-input {
+        width: 256px;
+    }
+
 }
