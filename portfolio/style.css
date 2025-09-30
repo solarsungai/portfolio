@@ -938,13 +938,6 @@ a {
         width: 440px;
     }
 
-    .about-container-3 {
-        align-self: flex-start;
-    }
-
-    .about-container-3 .about-photo {
-        display: none;
-    }
 }
 
 @media (max-width: 1315px) {
@@ -986,6 +979,14 @@ a {
     .about-container-2,
     .about-container-3 {
         width: 728px;
+    }
+
+    .about-container-3 {
+        display: flex;
+    }
+
+    .about-container-3 .about-photo {
+        display: none;
     }
     
     .about-photo {
