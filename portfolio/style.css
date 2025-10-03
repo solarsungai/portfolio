@@ -826,25 +826,28 @@ a {
 
     .price-card:hover .price-card-button {
         background-color: #FF3C3C;
+        cursor: pointer;
     }
 
     .price-card:hover .button-text {
         color: #222222;
+        cursor: pointer;
     }
 
-    .accordeon-title:hover,
-    .accordeon-title-text:hover {
+    .accordeon-title:hover .accordeon-title-text {
         color: #FF3C3C;
         cursor: pointer;
     }
 
     .accordeon-title:hover .accordeon-icon-minus {
         background: #FF3C3C;
+        cursor: pointer;
     }
 
     .inner-accordeon:hover .accordeon-title-text,
     .inner-accordeon:hover .material-symbols-outlined {
         color: #FF3C3C;
+        cursor: pointer;
     }
 
     .footer-name-input:hover,
@@ -920,6 +923,10 @@ a {
 /* ______________ MORE WHEN 1440px STYLES ______________ */
 
 @media (min-width: 1441px) {
+    .hero {
+        height: 862px;
+    }
+    
     .hero-main-text {
         font-size: 116px;
         line-height: 132px;
