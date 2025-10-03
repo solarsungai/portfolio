@@ -43,10 +43,6 @@ a {
     display: none;
 }
 
-.burger-menu {
-    display: none;
-}
-
 .navigation {
     display: flex;
     align-items: center;
@@ -1031,17 +1027,23 @@ a {
 
 @media (max-width: 768px) {
 
-    .navigation {
-        display: none;
+    .header-wrapper {
+        position: relative;
+    }
+
+    .logo {
+        z-index: 101;
     }
 
     .burger-icon {
         width: 60px;
         height: 60px;
+        z-index: 101;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: flex-end;
+        align-content: center;
         gap: 6px;
     }
 
@@ -1057,6 +1059,28 @@ a {
         height: 2px;
         background-color: #FFFFFF;
         margin-right: 20px;
+    }
+
+    .navigation {
+       /* display: none; */
+       position: absolute;
+       top: 60px;
+       right: 0;
+       width: 100%;
+       height: calc(100vh - 60px);
+       z-index: 100;
+       flex-direction: column;
+       justify-content: center;
+       background-color: #222222;
+       transform: translateX(100%);
+       transition: transform 0.3s ease;
+    }
+
+    .menu-element {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .hero {
