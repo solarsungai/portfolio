@@ -283,6 +283,7 @@ a {
     justify-content: center;
     align-items: flex-start;
     padding: 60px 20px;
+    box-sizing: border-box;
 }
 
 .about-container-1 {
@@ -340,6 +341,7 @@ a {
     margin: 0 auto;
     overflow: hidden;
     padding: 60px 20px;
+    box-sizing: border-box;
 }
 
 .portfolio-container {
@@ -931,6 +933,7 @@ a {
         font-size: 116px;
         line-height: 132px;
     }
+
 }
 
 /* ______________ FROM 1440px TO 768px STYLES ______________ */
