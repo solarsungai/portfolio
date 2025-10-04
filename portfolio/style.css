@@ -537,6 +537,126 @@ a {
     padding-bottom: 40px;
 }
 
+/* ______________ PRICE MODAL WINDOW STYLES ______________ */
+
+.price-modal-background {
+    background-color: #22222299;
+    z-index: 100;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    display: none;
+    transition: all 0.3s ease;
+}
+
+.price-modal {
+    width: 500px;
+    height: 356px;
+    background-color: #FFFFFF;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-button-container {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-button {
+    width: 24px;
+    height: 24px;
+}
+
+.modal-close-button:hover {
+    cursor: pointer;
+}
+
+.modal-close-button span {
+    color: #222222;
+}
+
+.modal-form-container {
+    width: calc(100% - 120px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-form-title {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 28px;
+    text-align: center;
+    color: #222222;
+    text-transform: uppercase;
+}
+
+.modal-booking-form {
+    max-width: 380px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-name-input,
+.modal-phone-input {
+    width: 100%;
+    height: 60px;
+    box-sizing: border-box;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    border: 1px solid #222222;
+    padding: 18px 12px;
+    transition: all 0.3s ease;
+}
+
+.modal-name-input::placeholder {
+    color: #989898;
+}
+
+.modal-phone-input::placeholder {
+    color: #222222;
+}
+
+.modal-button {
+    width: 100%;
+    height: 60px;
+    background-color: #222222;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
 /* ______________ PRICE SECTION STYLES ______________ */
 
 .price {
@@ -885,17 +1005,37 @@ a {
         cursor: pointer;
     }
 
-    .price-card:hover {
+    .price-card:hover,
+    .price-card:active {
         border: 1px solid #FF3C3C;
         cursor: pointer;
     }
 
-    .price-card:hover .price-card-button {
+    .price-card:hover .price-card-button,
+    .price-card:active .price-card-button {
         background-color: #FF3C3C;
         cursor: pointer;
     }
 
-    .price-card:hover .button-text {
+    .price-card:hover .button-text,
+    .price-card:active .button-text {
+        color: #222222;
+        cursor: pointer;
+    }
+
+    .price-card-button:hover,
+    .price-card-button:active {
+        background-color: #FF3C3C;
+        cursor: pointer;
+    }
+
+    .modal-name-input:hover,
+    .modal-phone-input:hover {
+        border: 1px solid #FF3C3C;
+    }
+
+    .modal-button:hover {
+        background-color: #FF3C3C;
         color: #222222;
         cursor: pointer;
     }
@@ -957,6 +1097,12 @@ a {
 
     .price-card:active .button-text {
         color: #222222;
+    }
+
+    .modal-button:active {
+        background-color: #FF3C3C;
+        color: #222222;
+        cursor: pointer;
     }
 
     .accordeon-title:active,
@@ -1313,7 +1459,7 @@ a {
         padding-top: 60px;
     }
 
-      .hero-text-container a {
+    .hero-text-container a {
         display: none;
     }
 
@@ -1326,6 +1472,11 @@ a {
 
     .hero-photo2 {
         padding-top: 0;
+    }
+
+    .price-modal {
+        width: calc(100% - 40px);
+        max-width: 500px;
     }
 
     .booking-form {
@@ -1400,6 +1551,10 @@ a {
 
     .portfolio-text-container {
         width: 340px;
+    }
+
+    .modal-form-container {
+        width: calc(100% - 40px);
     }
 
     .price-packages-container {

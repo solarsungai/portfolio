@@ -64,3 +64,28 @@ sliderRightArea.addEventListener('mouseenter', () => {
 sliderRightArea.addEventListener('mouseleave', () => {
   clearInterval(interval);
 });
+
+const priceModalBackground = document.querySelector('.price-modal-background');
+const priceModal = document.querySelector('.price-modal');
+const priceButtons = document.querySelectorAll('.price-card-button');
+const closeButton = document.querySelector('.modal-close-button');
+
+priceButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    priceModalBackground.style.display = 'flex';
+    button.classList.toggle('active');
+    document.documentElement.style.overflow = 'hidden';
+  });
+});
+
+closeButton.addEventListener('click', () => {
+    priceModalBackground.style.display = 'none';
+    document.documentElement.style.overflow = 'auto';
+});
+
+priceModalBackground.addEventListener('click', (event) => {
+  if (event.target === priceModalBackground) {
+    priceModalBackground.style.display = 'none';
+    document.documentElement.style.overflow = 'auto';
+  }
+});
