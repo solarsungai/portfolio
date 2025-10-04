@@ -30,3 +30,37 @@ menuElements.forEach(item => {
     }, 500);
   });
 });
+
+const sliderLeftArea = document.querySelector('.slider-left-area');
+const sliderCenterArea = document.querySelector('.slider-center-area');
+const sliderRightArea = document.querySelector('.slider-right-area');
+const slider = document.querySelector('.slider');
+let interval;
+
+sliderLeftArea.addEventListener('mouseenter', () => {
+  interval = setInterval(() => {
+    let leftOffset = parseFloat(getComputedStyle(slider).left);
+    const parentWidth = slider.parentElement.offsetWidth;
+    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+    leftOffsetPercent < 192 ? leftOffsetPercent += 30 : leftOffsetPercent = 222;
+    slider.style.left = leftOffsetPercent + '%';
+  }, 500);
+});
+
+sliderLeftArea.addEventListener('mouseleave', () => {
+  clearInterval(interval);
+});
+
+sliderRightArea.addEventListener('mouseenter', () => {
+  interval = setInterval(() => {
+    let leftOffset = parseFloat(getComputedStyle(slider).left);
+    const parentWidth = slider.parentElement.offsetWidth;
+    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+    leftOffsetPercent > -191 ? leftOffsetPercent -= 30 : leftOffsetPercent = -221;
+    slider.style.left = leftOffsetPercent + '%';
+  }, 500);
+});
+
+sliderRightArea.addEventListener('mouseleave', () => {
+  clearInterval(interval);
+});
