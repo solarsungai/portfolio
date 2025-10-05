@@ -1,3 +1,5 @@
+/* BURGER MUNU */
+
 const burgerIcon = document.querySelector('.burger-icon');
 const burgerIconLine1 = document.querySelector('.burger-icon-line-1');
 const burgerIconLine2 = document.querySelector('.burger-icon-line-2');
@@ -5,9 +7,10 @@ const navigation = document.querySelector('.navigation');
 const menuElements = document.querySelectorAll('.navigation .menu-element');
 
 burgerIcon.addEventListener('click', () => {
+  navigation.style.transition = 'transform 0.5s ease';
   navigation.classList.toggle('visible');
   burgerIcon.classList.toggle('active');
-  document.documentElement.classList.add('menu-open');
+  document.documentElement.classList.toggle('menu-open');
 });
 
 menuElements.forEach(item => {
@@ -17,6 +20,7 @@ menuElements.forEach(item => {
     burgerIconLine2.style.transition = 'all 0.5s ease';
     navigation.classList.remove('visible');
     burgerIcon.classList.remove('active');
+    document.documentElement.classList.remove('menu-open');
 
     const targetId = item.getAttribute('href').substring(1);
     const targetSection = document.getElementById(targetId);
@@ -30,6 +34,8 @@ menuElements.forEach(item => {
     }, 500);
   });
 });
+
+/* SLIDER */
 
 const sliderLeftArea = document.querySelector('.slider-left-area');
 const sliderCenterArea = document.querySelector('.slider-center-area');
@@ -65,6 +71,8 @@ sliderRightArea.addEventListener('mouseleave', () => {
   clearInterval(interval);
 });
 
+/* MODAL WINDOW */
+
 const priceModalBackground = document.querySelector('.price-modal-background');
 const priceModal = document.querySelector('.price-modal');
 const priceButtons = document.querySelectorAll('.price-card-button');
@@ -88,4 +96,32 @@ priceModalBackground.addEventListener('click', (event) => {
     priceModalBackground.style.display = 'none';
     document.documentElement.style.overflow = 'auto';
   }
+});
+
+/* ACCORDEON */
+
+const accordeonTitles = document.querySelectorAll('.accordeon-title');
+const accordeonTexts = document.querySelectorAll('.accordeon-text');
+const accordeonIcons = document.querySelectorAll('.material-symbols-outlined');
+
+accordeonTitles.forEach(title => {
+  title.addEventListener('click', () => {
+    const parent = title.closest('.accordeon');
+    const text = parent.querySelector('.accordeon-text');
+    const icon = parent.querySelector('.material-symbols-outlined');
+    const isActive = !text.classList.contains('hidden');
+
+    accordeonTexts.forEach(txt => txt.classList.add('hidden'));
+    accordeonIcons.forEach(ico => ico.textContent = 'add');
+
+    if (!isActive) {
+      text.classList.remove('hidden');
+      icon.classList.add('hidden');
+
+      setTimeout(() => {
+        icon.textContent = 'remove';
+        icon.classList.remove('hidden');
+      }, 200);
+    }
+  });
 });

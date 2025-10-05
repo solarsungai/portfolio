@@ -10,6 +10,10 @@ a {
   text-decoration: none;
 }
 
+.display-none {
+    display: none;
+}
+
 /* ______________ HEADER SECTION STYLES ______________ */
 
 .header {
@@ -836,18 +840,8 @@ a {
     color: #FFFFFF;
 }
 
-.accordeon-open {
-    border-bottom: 1px solid #FFFFFF;
-}
-
 .accordeon {
     border-bottom: 1px solid #FFFFFF;
-}
-
-.inner-accordeon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
 }
 
 .accordeon-title {
@@ -855,21 +849,6 @@ a {
     align-items: center;
     justify-content: space-between;
     transition: color 0.3s ease;
-}
-
-.accordeon-minus {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.accordeon-icon-minus {
-  width: 15.5px;
-  height: 1.5px;
-  background: #FFFFFF;
-  transition: color 0.3s ease;
 }
 
 .accordeon-title-text {
@@ -886,6 +865,14 @@ a {
     transition: all 0.3s ease;
 }
 
+.material-symbols-outlined {
+  transition: opacity 0.2s ease-out;
+}
+
+.material-symbols-outlined.hidden {
+  opacity: 0;
+}
+
 .accordeon-text {
     font-family: "Mulish", sans-serif;
     font-optical-sizing: auto;
@@ -895,6 +882,21 @@ a {
     line-height: 24px;
     color: #FFFFFF;
     padding-bottom: 20px;
+    transition: all 0.3s ease;
+    max-height: 92px;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.accordeon-text.hidden {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-20px);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    visibility: hidden;
+    padding-bottom: 0;
 }
 
 /* ______________ FOOTER SECTION STYLES ______________ */
@@ -995,8 +997,8 @@ a {
 @media (hover: hover) {
 
     .menu-element:hover {
-    color: #FF3C3C;
-    cursor: pointer;
+        color: #FF3C3C;
+        cursor: pointer;
     }
 
     .scroll-down:hover .scroll-down-text,
@@ -1040,18 +1042,8 @@ a {
         cursor: pointer;
     }
 
-    .accordeon-title:hover .accordeon-title-text {
-        color: #FF3C3C;
-        cursor: pointer;
-    }
-
-    .accordeon-title:hover .accordeon-icon-minus {
-        background: #FF3C3C;
-        cursor: pointer;
-    }
-
-    .inner-accordeon:hover .accordeon-title-text,
-    .inner-accordeon:hover .material-symbols-outlined {
+    .accordeon-title:hover .accordeon-title-text,
+    .accordeon-title:hover span {
         color: #FF3C3C;
         cursor: pointer;
     }
@@ -1105,19 +1097,10 @@ a {
         cursor: pointer;
     }
 
-    .accordeon-title:active,
-    .accordeon-title-text:active {
+    .accordeon-title:active .accordeon-title-text,
+    .accordeon-title:active span {
         color: #FF3C3C;
         cursor: pointer;
-    }
-
-    .accordeon-title:active .accordeon-icon-minus {
-        background: #FF3C3C;
-    }
-
-    .inner-accordeon:active .accordeon-title-text,
-    .inner-accordeon:active .material-symbols-outlined {
-        color: #FF3C3C;
     }
 
     .footer-button:active {
@@ -1301,11 +1284,11 @@ a {
        justify-content: center;
        background-color: #222222;
        transform: translateX(100%);
-       transition: transform 0.3s ease;
     }
 
     .navigation.visible {
         transform: translateX(0);
+        transition: all 0.3s ease;
     }
 
     .menu-element {
