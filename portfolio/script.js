@@ -78,6 +78,48 @@ sliderRightArea.addEventListener('mouseleave', () => {
   clearInterval(interval);
 });
 
+/* SLIDER SWIPE */
+
+let startX = 0;
+let startY = 0;
+
+slider.addEventListener('touchstart', (event) => {
+  startX = event.touches[0].clientX;
+  startY = event.touches[0].clientY;
+});
+
+slider.addEventListener('touchend', (event) => {
+  const endX = event.changedTouches[0].clientX;
+  const endY = event.changedTouches[0].clientY;
+
+  const diffX = endX - startX;
+  const diffY = endY - startY;
+
+if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+    if (diffX > 0) {
+      moveRight();
+    } else {
+      moveLeft();
+    }
+  }
+});
+
+function moveLeft () {
+    let leftOffset = parseFloat(getComputedStyle(slider).left);
+    const parentWidth = slider.parentElement.offsetWidth;
+    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+    leftOffsetPercent < 172 ? leftOffsetPercent += 50 : leftOffsetPercent = 222;
+    slider.style.left = leftOffsetPercent + '%';
+}
+
+function moveRight () {
+    let leftOffset = parseFloat(getComputedStyle(slider).left);
+    const parentWidth = slider.parentElement.offsetWidth;
+    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+    leftOffsetPercent > -171 ? leftOffsetPercent -= 50 : leftOffsetPercent = -221;
+    slider.style.left = leftOffsetPercent + '%';
+}
+
 /* MODAL WINDOW */
 
 const priceModalBackground = document.querySelector('.price-modal-background');
