@@ -1078,6 +1078,10 @@ a {
 
 @media (hover: none) {
 
+    .slider-container {
+        pointer-events: auto;
+    }
+
     .menu-element:active {
         color: #FF3C3C;
     }
