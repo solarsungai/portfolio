@@ -416,8 +416,8 @@ a {
   position: absolute;
   display: flex;
   gap: 20px;
-  left: 0%;
-  transform: translateX(-42.9%);
+  left: 50%;
+  transform: translateX(-50%);
   transition: all 0.5s linear;
 }
 
