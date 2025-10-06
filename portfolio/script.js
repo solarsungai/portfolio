@@ -22,16 +22,23 @@ menuElements.forEach(item => {
     burgerIcon.classList.remove('active');
     document.documentElement.classList.remove('menu-open');
 
-    const targetId = item.getAttribute('href').substring(1);
+    setTimeout(() => {
+      document.documentElement.classList.remove('menu-open');
+    }, 500);
+
+    /* 
+    const link = item.querySelector('a');
+    const targetId = link.getAttribute('href').substring(1);
     const targetSection = document.getElementById(targetId);
 
     setTimeout(() => {
       targetSection.scrollIntoView({
         behavior: 'smooth',
       });
-
       document.documentElement.classList.remove('menu-open');
     }, 500);
+    */
+   
   });
 });
 
@@ -102,7 +109,21 @@ priceModalBackground.addEventListener('click', (event) => {
 
 const accordeonTitles = document.querySelectorAll('.accordeon-title');
 const accordeonTexts = document.querySelectorAll('.accordeon-text');
-const accordeonIcons = document.querySelectorAll('.material-symbols-outlined');
+const accordeonIcons = document.querySelectorAll('.accordeon-title .material-symbols-outlined');
+
+let openAccordeonId = localStorage.getItem('openAccordeon');
+
+if (openAccordeonId) {
+  const openAccordeon = document.getElementById(openAccordeonId);
+  openAccordeon.querySelector('.accordeon-text').classList.remove('hidden');
+  openAccordeon.querySelector('.material-symbols-outlined').textContent = 'remove';
+}
+
+if (!openAccordeonId) {
+  const firstAccordeon = document.querySelector('.accordeon');
+  firstAccordeon.querySelector('.accordeon-text').classList.remove('hidden');
+  firstAccordeon.querySelector('.material-symbols-outlined').textContent = 'remove';
+}
 
 accordeonTitles.forEach(title => {
   title.addEventListener('click', () => {
@@ -113,6 +134,7 @@ accordeonTitles.forEach(title => {
 
     accordeonTexts.forEach(txt => txt.classList.add('hidden'));
     accordeonIcons.forEach(ico => ico.textContent = 'add');
+    localStorage.removeItem('openAccordeon');
 
     if (!isActive) {
       text.classList.remove('hidden');
@@ -122,6 +144,7 @@ accordeonTitles.forEach(title => {
         icon.textContent = 'remove';
         icon.classList.remove('hidden');
       }, 200);
+      /*localStorage.setItem('openAccordeon', parent.id);*/
     }
   });
 });
