@@ -8,6 +8,7 @@ const navigation = document.querySelector('.navigation');
 const menuElements = document.querySelectorAll('.navigation .menu-element');
 
 burgerIcon.addEventListener('click', () => {
+  navigation.style.transition = 'all 0.5s ease'; /* when changing the screen width from 769px to 768px, the menu will not move beyond the right side of the screen */
   navigation.classList.toggle('visible');
   burgerIcon.classList.toggle('active');
   document.documentElement.classList.toggle('menu-open');
@@ -15,6 +16,7 @@ burgerIcon.addEventListener('click', () => {
 
 menuElements.forEach(item => {
   item.addEventListener('click', () => {
+    navigation.style.transition = 'all 0.5s ease';  /* when changing the screen width from 769px to 768px, the menu will not move beyond the right side of the screen */
     burgerIconLine1.style.transition = 'all 0.5s ease';
     burgerIconLine2.style.transition = 'all 0.5s ease';
     navigation.classList.remove('visible');
@@ -34,12 +36,22 @@ const sliderCenterArea = document.querySelector('.slider-center-area');
 const sliderRightArea = document.querySelector('.slider-right-area');
 const slider = document.querySelector('.slider');
 let interval;
+
+/* Second slider behavior implementation for mobile and desktop devices */
+/* 
 const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
 
 if (isMobile) {
   sliderMobile();
 } else {
   sliderDesktop();
+}
+*/
+
+if (window.matchMedia('(hover: hover)').matches) {
+  sliderDesktop();
+} else if (window.matchMedia('(hover: none)').matches) {
+  sliderMobile();
 }
 
 function sliderDesktop () {

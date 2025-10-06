@@ -64,9 +64,15 @@ a {
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu-element a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
     padding-left: 20px;
     padding-right: 20px;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ______________ HERO SECTION STYLES ______________ */
@@ -1287,7 +1293,6 @@ a {
        flex-direction: column;
        justify-content: center;
        background-color: #222222;
-       transition: all 0.5s ease;
        transform: translateX(100%);
     }
 
@@ -1302,6 +1307,13 @@ a {
         align-items: center;
         justify-content: center;
         padding: 0;
+    }
+
+    .menu-element a {
+        display: block;
+        width: 100%;
+        padding: 0;
+        text-align: center;
     }
 
     .hero {
