@@ -31,6 +31,7 @@ menuElements.forEach(item => {
 
 /* SLIDER */
 
+const sliderContainer = document.querySelector('.slider-container');
 const sliderLeftArea = document.querySelector('.slider-left-area');
 const sliderCenterArea = document.querySelector('.slider-center-area');
 const sliderRightArea = document.querySelector('.slider-right-area');
@@ -56,6 +57,109 @@ if (window.matchMedia('(hover: hover)').matches) {
 }
 */
 
+let viewPercent = Math.round(sliderContainer.clientWidth * 100 / slider.scrollWidth * 100) / 100;
+let hiddenPercent = 100 - viewPercent;
+let halfHiddenSlider = Math.round(((100 - viewPercent) / 2) * 100) / 100;
+let maxLeftShift = -50 + halfHiddenSlider;
+let maxRightShift = -50 - halfHiddenSlider;
+
+function getTranslateX () {
+  const style = window.getComputedStyle(slider);
+  let matrix = new DOMMatrixReadOnly(style.transform);
+  let currentTranslateX = matrix.m41;
+  let percentTranslateX = (currentTranslateX / slider.offsetWidth) * 100;
+  return percentTranslateX;
+}
+
+sliderLeftArea.addEventListener('mouseenter', () => {
+  interval = setInterval(() => {
+    slider.style.transition = 'all 0.5s linear';
+    let translateX = getTranslateX();
+    shiftX = translateX + 7;
+    if (shiftX > maxLeftShift) shiftX = maxLeftShift;
+    slider.style.transform = `translateX(${shiftX}%)`;
+  }, 500);
+});
+
+sliderLeftArea.addEventListener('mouseleave', () => {
+    clearInterval(interval);
+});
+
+sliderRightArea.addEventListener('mouseenter', () => {
+  interval = setInterval(() => {
+    slider.style.transition = 'all 0.5s linear';
+    let translateX = getTranslateX();
+    shiftX = translateX - 7;
+    if (shiftX < maxRightShift) shiftX = maxRightShift;
+    slider.style.transform = `translateX(${shiftX}%)`;
+   }, 500);
+});
+
+sliderRightArea.addEventListener('mouseleave', () => {
+    clearInterval(interval);
+});
+
+window.addEventListener('resize', () => {
+  viewPercent = Math.round(sliderContainer.clientWidth * 100 / slider.scrollWidth * 100) / 100;
+  hiddenPercent = 100 - viewPercent;
+  halfHiddenSlider = Math.round(((100 - viewPercent) / 2) * 100) / 100;
+  maxLeftShift = -50 + halfHiddenSlider;
+  maxRightShift = -50 - halfHiddenSlider;
+});
+
+/* SLIDER SWIPE */
+
+sliderMobileCenter ();
+
+function sliderMobileCenter () {
+  const sliderContainer = document.querySelector('.slider-container');
+
+  let startX = 0;
+  let startY = 0;
+
+  sliderContainer.addEventListener('touchstart', (event) => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  });
+
+  sliderContainer.addEventListener('touchend', (event) => {
+    touchEnd(event);
+  });
+
+  function moveLeft () {
+      slider.style.transition = 'all 0.5s ease';
+      let translateX = getTranslateX();
+      shiftX = translateX + 10;
+      if (shiftX > maxLeftShift) shiftX = maxLeftShift;
+      slider.style.transform = `translateX(${shiftX}%)`;
+  }
+
+  function moveRight () {
+      slider.style.transition = 'all 0.5s ease';
+      let translateX = getTranslateX();
+      shiftX = translateX - 10;
+      if (shiftX < maxRightShift) shiftX = maxRightShift;
+      slider.style.transform = `translateX(${shiftX}%)`;
+  }
+
+  function touchEnd (event) {
+    const endX = event.changedTouches[0].clientX;
+    const endY = event.changedTouches[0].clientY;
+
+    const diffX = endX - startX;
+    const diffY = endY - startY;
+
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+      if (diffX > 0) {
+        moveLeft();
+      } else {
+        moveRight();
+      }
+    }
+  }
+}
+
+/*
 sliderDesktop();
 sliderMobileCenter();
 
@@ -90,8 +194,12 @@ function sliderDesktop () {
     clearInterval(interval);
   });
 }
+*/
 
 /* SLIDER SWIPE */
+
+/*
+sliderMobileCenter ();
 
 function sliderMobileCenter () {
   const sliderContainer = document.querySelector('.slider-container');
@@ -142,6 +250,8 @@ function sliderMobileCenter () {
     }
   }
 }
+
+*/
 
 /*
 function sliderMobile () {
