@@ -1,5 +1,6 @@
 /* BURGER MUNU */
 
+const headerWrapper = document.querySelector('.header-wrapper');
 const burgerIcon = document.querySelector('.burger-icon');
 const burgerIconLine1 = document.querySelector('.burger-icon-line-1');
 const burgerIconLine2 = document.querySelector('.burger-icon-line-2');
@@ -7,7 +8,6 @@ const navigation = document.querySelector('.navigation');
 const menuElements = document.querySelectorAll('.navigation .menu-element');
 
 burgerIcon.addEventListener('click', () => {
-  navigation.style.transition = 'transform 0.5s ease';
   navigation.classList.toggle('visible');
   burgerIcon.classList.toggle('active');
   document.documentElement.classList.toggle('menu-open');
@@ -15,7 +15,6 @@ burgerIcon.addEventListener('click', () => {
 
 menuElements.forEach(item => {
   item.addEventListener('click', () => {
-    navigation.style.transition = 'transform 0.5s ease';
     burgerIconLine1.style.transition = 'all 0.5s ease';
     burgerIconLine2.style.transition = 'all 0.5s ease';
     navigation.classList.remove('visible');
@@ -25,20 +24,6 @@ menuElements.forEach(item => {
     setTimeout(() => {
       document.documentElement.classList.remove('menu-open');
     }, 500);
-
-    /* 
-    const link = item.querySelector('a');
-    const targetId = link.getAttribute('href').substring(1);
-    const targetSection = document.getElementById(targetId);
-
-    setTimeout(() => {
-      targetSection.scrollIntoView({
-        behavior: 'smooth',
-      });
-      document.documentElement.classList.remove('menu-open');
-    }, 500);
-    */
-   
   });
 });
 
@@ -49,75 +34,110 @@ const sliderCenterArea = document.querySelector('.slider-center-area');
 const sliderRightArea = document.querySelector('.slider-right-area');
 const slider = document.querySelector('.slider');
 let interval;
+const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
 
-sliderLeftArea.addEventListener('mouseenter', () => {
-  interval = setInterval(() => {
-    let leftOffset = parseFloat(getComputedStyle(slider).left);
-    const parentWidth = slider.parentElement.offsetWidth;
-    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-    leftOffsetPercent < 192 ? leftOffsetPercent += 30 : leftOffsetPercent = 222;
-    slider.style.left = leftOffsetPercent + '%';
-  }, 500);
-});
+if (isMobile) {
+  sliderMobile();
+} else {
+  sliderDesktop();
+}
 
-sliderLeftArea.addEventListener('mouseleave', () => {
-  clearInterval(interval);
-});
+function sliderDesktop () {
+  sliderLeftArea.addEventListener('mouseenter', () => {
+    interval = setInterval(() => {
+      let leftOffset = parseFloat(getComputedStyle(slider).left);
+      const parentWidth = slider.parentElement.offsetWidth;
+      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+      leftOffsetPercent < 192 ? leftOffsetPercent += 30 : leftOffsetPercent = 222;
+      slider.style.left = leftOffsetPercent + '%';
+    }, 500);
+  });
 
-sliderRightArea.addEventListener('mouseenter', () => {
-  interval = setInterval(() => {
-    let leftOffset = parseFloat(getComputedStyle(slider).left);
-    const parentWidth = slider.parentElement.offsetWidth;
-    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-    leftOffsetPercent > -191 ? leftOffsetPercent -= 30 : leftOffsetPercent = -221;
-    slider.style.left = leftOffsetPercent + '%';
-  }, 500);
-});
+  sliderLeftArea.addEventListener('mouseleave', () => {
+    clearInterval(interval);
+  });
 
-sliderRightArea.addEventListener('mouseleave', () => {
-  clearInterval(interval);
-});
+  sliderRightArea.addEventListener('mouseenter', () => {
+    interval = setInterval(() => {
+      let leftOffset = parseFloat(getComputedStyle(slider).left);
+      const parentWidth = slider.parentElement.offsetWidth;
+      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+      leftOffsetPercent > -191 ? leftOffsetPercent -= 30 : leftOffsetPercent = -221;
+      slider.style.left = leftOffsetPercent + '%';
+    }, 500);
+  });
+
+  sliderRightArea.addEventListener('mouseleave', () => {
+    clearInterval(interval);
+  });
+}
 
 /* SLIDER SWIPE */
 
-let startX = 0;
-let startY = 0;
+function sliderMobile () {
+  sliderCenterArea.style.pointerEvents = 'auto';
+  slider.style.transition = 'all 0.5s ease';
+  let startX = 0;
+  let startY = 0;
 
-slider.addEventListener('touchstart', (event) => {
-  startX = event.touches[0].clientX;
-  startY = event.touches[0].clientY;
-});
+  sliderLeftArea.addEventListener('touchstart', (event) => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  });
 
-slider.addEventListener('touchend', (event) => {
-  const endX = event.changedTouches[0].clientX;
-  const endY = event.changedTouches[0].clientY;
+  sliderLeftArea.addEventListener('touchend', (event) => {
+    touchEnd(event);
+  });
 
-  const diffX = endX - startX;
-  const diffY = endY - startY;
+  sliderCenterArea.addEventListener('touchstart', (event) => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  });
 
-if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-    if (diffX > 0) {
-      moveRight();
-    } else {
-      moveLeft();
+  sliderCenterArea.addEventListener('touchend', (event) => {
+    touchEnd(event);
+  });
+
+  sliderRightArea.addEventListener('touchstart', (event) => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  });
+
+  sliderRightArea.addEventListener('touchend', (event) => {
+    touchEnd(event);
+  });
+
+  function moveLeft () {
+      let leftOffset = parseFloat(getComputedStyle(slider).left);
+      const parentWidth = slider.parentElement.offsetWidth;
+      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+      leftOffsetPercent < 132 ? leftOffsetPercent += 90 : leftOffsetPercent = 222;
+      slider.style.left = leftOffsetPercent + '%';
+  }
+
+  function moveRight () {
+      let leftOffset = parseFloat(getComputedStyle(slider).left);
+      const parentWidth = slider.parentElement.offsetWidth;
+      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
+      leftOffsetPercent > -131 ? leftOffsetPercent -= 90 : leftOffsetPercent = -221;
+      slider.style.left = leftOffsetPercent + '%';
+  }
+
+  function touchEnd (event) {
+    const endX = event.changedTouches[0].clientX;
+    const endY = event.changedTouches[0].clientY;
+
+    const diffX = endX - startX;
+    const diffY = endY - startY;
+
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+      if (diffX > 0) {
+        moveLeft();
+      } else {
+        moveRight();
+      }
     }
   }
-});
-
-function moveLeft () {
-    let leftOffset = parseFloat(getComputedStyle(slider).left);
-    const parentWidth = slider.parentElement.offsetWidth;
-    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-    leftOffsetPercent < 172 ? leftOffsetPercent += 50 : leftOffsetPercent = 222;
-    slider.style.left = leftOffsetPercent + '%';
-}
-
-function moveRight () {
-    let leftOffset = parseFloat(getComputedStyle(slider).left);
-    const parentWidth = slider.parentElement.offsetWidth;
-    let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-    leftOffsetPercent > -171 ? leftOffsetPercent -= 50 : leftOffsetPercent = -221;
-    slider.style.left = leftOffsetPercent + '%';
 }
 
 /* MODAL WINDOW */
