@@ -144,7 +144,7 @@ accordeonTitles.forEach(title => {
         icon.textContent = 'remove';
         icon.classList.remove('hidden');
       }, 200);
-      /*localStorage.setItem('openAccordeon', parent.id);*/
+      localStorage.setItem('openAccordeon', parent.id);
     }
   });
 });
