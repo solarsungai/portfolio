@@ -1562,6 +1562,10 @@ a {
         width: 340px;
     }
 
+    .price-modal {
+        height: 384px;
+    }
+
     .modal-form-container {
         width: calc(100% - 40px);
     }
