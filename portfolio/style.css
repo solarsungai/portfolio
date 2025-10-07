@@ -1447,6 +1447,10 @@ a {
     .price-packages-container > :nth-child(2n) {
         justify-self: center;
     }
+
+    .accordeon-text {
+        max-height: 170px;
+    }
 }
 
 @media (max-width: 557px) {
