@@ -1176,6 +1176,12 @@ a {
     }
 }
 
+@media (max-width: 1121px) {
+    .accordeon-text {
+        max-height: 120px;
+    }
+}
+
 @media (max-width: 965px) {
 
     .hero {
@@ -1212,6 +1218,12 @@ a {
     .about-photo {
         width: 728px;
         height: 728px;
+    }
+}
+
+@media (max-width: 924px) {
+    .accordeon-text {
+        max-height: 144px;
     }
 }
 
