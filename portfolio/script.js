@@ -1,6 +1,5 @@
-/* BURGER MUNU */
+/* BURGER MENU */
 
-const headerWrapper = document.querySelector('.header-wrapper');
 const burgerIcon = document.querySelector('.burger-icon');
 const burgerIconLine1 = document.querySelector('.burger-icon-line-1');
 const burgerIconLine2 = document.querySelector('.burger-icon-line-2');
@@ -33,7 +32,6 @@ menuElements.forEach(item => {
 
 const sliderContainer = document.querySelector('.slider-container');
 const sliderLeftArea = document.querySelector('.slider-left-area');
-const sliderCenterArea = document.querySelector('.slider-center-area');
 const sliderRightArea = document.querySelector('.slider-right-area');
 const slider = document.querySelector('.slider');
 let interval;
@@ -59,7 +57,7 @@ if (window.matchMedia('(hover: hover)').matches) {
 
 let viewPercent = Math.round(sliderContainer.clientWidth * 100 / slider.scrollWidth * 100) / 100;
 let hiddenPercent = 100 - viewPercent;
-let halfHiddenSlider = Math.round(((100 - viewPercent) / 2) * 100) / 100;
+let halfHiddenSlider = Math.round((hiddenPercent / 2) * 100) / 100;
 let maxLeftShift = -50 + halfHiddenSlider;
 let maxRightShift = -50 - halfHiddenSlider;
 
@@ -75,7 +73,7 @@ sliderLeftArea.addEventListener('mouseenter', () => {
   interval = setInterval(() => {
     slider.style.transition = 'all 0.5s linear';
     let translateX = getTranslateX();
-    shiftX = translateX + 7;
+    let shiftX = translateX + 7;
     if (shiftX > maxLeftShift) shiftX = maxLeftShift;
     slider.style.transform = `translateX(${shiftX}%)`;
   }, 500);
@@ -89,7 +87,7 @@ sliderRightArea.addEventListener('mouseenter', () => {
   interval = setInterval(() => {
     slider.style.transition = 'all 0.5s linear';
     let translateX = getTranslateX();
-    shiftX = translateX - 7;
+    let shiftX = translateX - 7;
     if (shiftX < maxRightShift) shiftX = maxRightShift;
     slider.style.transform = `translateX(${shiftX}%)`;
    }, 500);
@@ -159,172 +157,9 @@ function sliderMobileCenter () {
   }
 }
 
-/*
-sliderDesktop();
-sliderMobileCenter();
-
-function sliderDesktop () {
-  sliderLeftArea.addEventListener('mouseenter', () => {
-    interval = setInterval(() => {
-      slider.style.transition = 'all 0.5s linear';
-      let leftOffset = parseFloat(getComputedStyle(slider).left);
-      const parentWidth = slider.parentElement.offsetWidth;
-      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-      leftOffsetPercent < 192 ? leftOffsetPercent += 30 : leftOffsetPercent = 222;
-      slider.style.left = leftOffsetPercent + '%';
-    }, 500);
-  });
-
-  sliderLeftArea.addEventListener('mouseleave', () => {
-    clearInterval(interval);
-  });
-
-  sliderRightArea.addEventListener('mouseenter', () => {
-    interval = setInterval(() => {
-      slider.style.transition = 'all 0.5s linear';
-      let leftOffset = parseFloat(getComputedStyle(slider).left);
-      const parentWidth = slider.parentElement.offsetWidth;
-      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-      leftOffsetPercent > -191 ? leftOffsetPercent -= 30 : leftOffsetPercent = -221;
-      slider.style.left = leftOffsetPercent + '%';
-    }, 500);
-  });
-
-  sliderRightArea.addEventListener('mouseleave', () => {
-    clearInterval(interval);
-  });
-}
-*/
-
-/* SLIDER SWIPE */
-
-/*
-sliderMobileCenter ();
-
-function sliderMobileCenter () {
-  const sliderContainer = document.querySelector('.slider-container');
-
-  let startX = 0;
-  let startY = 0;
-
-  sliderContainer.addEventListener('touchstart', (event) => {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-  });
-
-  sliderContainer.addEventListener('touchend', (event) => {
-    touchEnd(event);
-  });
-
-  function moveLeft () {
-      slider.style.transition = 'all 0.5s ease';
-      let leftOffset = parseFloat(getComputedStyle(slider).left);
-      const parentWidth = slider.parentElement.offsetWidth;
-      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-      leftOffsetPercent < 132 ? leftOffsetPercent += 90 : leftOffsetPercent = 222;
-      slider.style.left = leftOffsetPercent + '%';
-  }
-
-  function moveRight () {
-      slider.style.transition = 'all 0.5s ease';
-      let leftOffset = parseFloat(getComputedStyle(slider).left);
-      const parentWidth = slider.parentElement.offsetWidth;
-      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-      leftOffsetPercent > -131 ? leftOffsetPercent -= 90 : leftOffsetPercent = -221;
-      slider.style.left = leftOffsetPercent + '%';
-  }
-
-  function touchEnd (event) {
-    const endX = event.changedTouches[0].clientX;
-    const endY = event.changedTouches[0].clientY;
-
-    const diffX = endX - startX;
-    const diffY = endY - startY;
-
-    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-      if (diffX > 0) {
-        moveLeft();
-      } else {
-        moveRight();
-      }
-    }
-  }
-}
-
-*/
-
-/*
-function sliderMobile () {
-  sliderCenterArea.style.pointerEvents = 'auto';
-  slider.style.transition = 'all 0.5s ease';
-  let startX = 0;
-  let startY = 0;
-
-  sliderLeftArea.addEventListener('touchstart', (event) => {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-  });
-
-  sliderLeftArea.addEventListener('touchend', (event) => {
-    touchEnd(event);
-  });
-
-  sliderCenterArea.addEventListener('touchstart', (event) => {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-  });
-
-  sliderCenterArea.addEventListener('touchend', (event) => {
-    touchEnd(event);
-  });
-
-  sliderRightArea.addEventListener('touchstart', (event) => {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-  });
-
-  sliderRightArea.addEventListener('touchend', (event) => {
-    touchEnd(event);
-  });
-
-  function moveLeft () {
-      let leftOffset = parseFloat(getComputedStyle(slider).left);
-      const parentWidth = slider.parentElement.offsetWidth;
-      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-      leftOffsetPercent < 132 ? leftOffsetPercent += 90 : leftOffsetPercent = 222;
-      slider.style.left = leftOffsetPercent + '%';
-  }
-
-  function moveRight () {
-      let leftOffset = parseFloat(getComputedStyle(slider).left);
-      const parentWidth = slider.parentElement.offsetWidth;
-      let leftOffsetPercent = (leftOffset / parentWidth) * 100;
-      leftOffsetPercent > -131 ? leftOffsetPercent -= 90 : leftOffsetPercent = -221;
-      slider.style.left = leftOffsetPercent + '%';
-  }
-
-  function touchEnd (event) {
-    const endX = event.changedTouches[0].clientX;
-    const endY = event.changedTouches[0].clientY;
-
-    const diffX = endX - startX;
-    const diffY = endY - startY;
-
-    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-      if (diffX > 0) {
-        moveLeft();
-      } else {
-        moveRight();
-      }
-    }
-  }
-}
-*/
-
 /* MODAL WINDOW */
 
 const priceModalBackground = document.querySelector('.price-modal-background');
-const priceModal = document.querySelector('.price-modal');
 const priceButtons = document.querySelectorAll('.price-card-button');
 const closeButton = document.querySelector('.modal-close-button');
 
